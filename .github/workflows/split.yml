@@ -2,8 +2,8 @@ name: Split HaGeZi NSFW List
 
 on:
   schedule:
-    - cron: '0 12 * * *' # Runs daily at 12:00 UTC
-  workflow_dispatch: # Allows you to run it manually right now
+    - cron: '0 12 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
