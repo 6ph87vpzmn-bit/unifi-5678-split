@@ -16,7 +16,7 @@ jobs:
 
       - name: Download and split list
         run: |
-          curl -sL https://githubusercontent.com | grep -v '^#' | grep -v '^$' > clean.txt
+          curl -sL https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/nsfw-onlydomains.txt | grep -v '^#' | grep -v '^$' > clean.txt
           rm -f nsfw_part_*.txt
           split -l 80000 -d --additional-suffix=.txt clean.txt nsfw_part_
           rm -f clean.txt
@@ -24,7 +24,7 @@ jobs:
       - name: Commit split files
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
+          git config user.email "actions@localhost"
           git add nsfw_part_*.txt
           git commit -m "Update split NSFW blocklists" || exit 0
           git push
